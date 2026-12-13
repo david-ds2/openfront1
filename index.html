@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>OpenFront Live Lobby Feed</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OPENFRONT · LIVE DATA</p>
+        <h1>Lobby Feed</h1>
+        <p class="subhead">A live browser connection to the OpenFront lobby stream.</p>
+      </div>
+      <div class="connection" aria-live="polite">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Connecting…</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="stats">
+        <div class="stat"><span class="stat-label">LOBBIES</span><strong id="lobbyCount">—</strong></div>
+        <div class="stat"><span class="stat-label">FRAMES</span><strong id="frameCount">0</strong></div>
+        <div class="stat"><span class="stat-label">LAST UPDATE</span><strong id="lastUpdate">—</strong></div>
+      </div>
+      <button id="reconnectButton" type="button">Reconnect</button>
+    </section>
+
+    <section class="notice" id="notice" role="status">
+      Waiting for the first lobby snapshot from the OpenFront server.
+    </section>
+
+    <section class="section-head">
+      <div>
+        <h2>Available lobbies</h2>
+        <p>Click a lobby to open it in OpenFront.</p>
+      </div>
+      <span class="source">blue.falk2.openfront.io</span>
+    </section>
+
+    <section id="lobbyList" class="lobby-list" aria-live="polite">
+      <div class="empty">No lobby data received yet.</div>
+    </section>
+
+    <details class="debug">
+      <summary>Connection diagnostics</summary>
+      <p class="debug-label">WebSocket endpoint</p>
+      <code id="endpoint"></code>
+      <p class="debug-label">Last decoded message</p>
+      <pre id="debugOutput">No messages received.</pre>
+    </details>
+
+    <footer>
+      <span>Unofficial community tool · Not affiliated with OpenFront</span>
+      <span>Data is received directly from the OpenFront WebSocket.</span>
+    </footer>
+  </main>
+
+  <!-- The decoder already used by the existing openfrontlobby project. -->
+  <script src="https://cdn.jsdelivr.net/gh/david-ds2/openfrontlobby@main/lobby-wire.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

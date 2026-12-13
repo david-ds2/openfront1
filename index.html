@@ -60,7 +60,30 @@
     </footer>
   </main>
 
-<script src="./lobby-wire.js?v=2"></script>
-<script src="./app.js?v=2"></script>
+<script>
+window.addEventListener("error", e => {
+  console.log("SCRIPT ERROR:", e.message, e.filename, e.lineno);
+});
+
+const testScript = document.createElement("script");
+testScript.src = "./lobby-wire.js?debug=" + Date.now();
+
+testScript.onload = () => {
+  console.log("SCRIPT LOADED");
+  console.log("OpenFrontWire:", window.OpenFrontWire);
+  console.log("Decoder:", window.OpenFrontWire?.decodeLobbyMessage);
+
+  const appScript = document.createElement("script");
+  appScript.src = "./app.js?v=2";
+  document.head.appendChild(appScript);
+};
+
+testScript.onerror = e => {
+  console.log("SCRIPT FAILED:", e);
+};
+
+document.head.appendChild(testScript);
+</script>
+
 </body>
 </html>

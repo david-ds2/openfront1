@@ -3,7 +3,7 @@
 This is a **static GitHub Pages website** that opens a browser WebSocket to the OpenFront lobby feed:
 
 ```text
-wss://blue.falk2.openfront.io/w17/lobbies?platform=web
+wss://green.falk3.openfront.io/w17/lobbies?platform=web
 ```
 
 It reuses the `lobby-wire.js` decoder from `david-ds2/openfrontlobby` through jsDelivr. The page attempts to display lobby cards from decoded snapshots and includes a diagnostics panel for frames whose shape is not recognized.

@@ -3,7 +3,7 @@
 
   // OpenFront moved the lobby feed to this host and worker path.
   // If OpenFront changes the worker number/server again, update this URL.
-  const WS_URL = "wss://blue.falk2.openfront.io/w17/lobbies?platform=web";
+  const WS_URL = "wss://green.falk3.openfront.io/w17/lobbies?platform=web";
   const RECONNECT_DELAY_MS = 4000;
   const STALE_AFTER_MS = 30000;
 
